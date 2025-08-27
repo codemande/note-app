@@ -13,7 +13,7 @@ function App() {
   function addNote(newNote) {
     setNotes(prevNotes => {
       return [...prevNotes, newNote]
-    })
+    });
   }
 
   return (
@@ -22,7 +22,16 @@ function App() {
       <CreateArea
         addNote={addNote}
       />
-      <Note/>
+      {notes.map((noteItem, index) => {
+        return (
+          <Note
+          key={index}
+          id={index}
+          title={noteItem.title}
+          content={noteItem.content}
+        />
+        )
+      })}
       <Footer/>
     </div>
   )
