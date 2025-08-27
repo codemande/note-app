@@ -1,0 +1,9 @@
+function Header() {
+  return (
+    <header>
+      <h1>NOTE</h1>
+    </header>
+  )
+}
+
+export default Header;
