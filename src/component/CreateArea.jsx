@@ -2,7 +2,8 @@ import { useState } from "react";
 
 function CreateArea(props) {
 
-  
+  // save state of textArea expansion 
+  const [isExpanded, setIsExpanded] = useState(false);
 
   //creating state for input and textArea values
   const [note, setNote] = useState({
@@ -30,22 +31,28 @@ function CreateArea(props) {
     });
     event.preventDefault();
   }
+  function expand() {
+    setIsExpanded(true)
+  }
 
   return (
     <form className="create-note">
-      <input 
-        type="text"
-        placeholder="Title" 
-        name="title"
-        onChange={handleChange}
-        value={note.title}
-      />
+      {isExpanded && (
+        <input 
+          type="text"
+          placeholder="Title" 
+          name="title"
+          onChange={handleChange}
+          value={note.title}
+        />
+      )}
       <textarea 
         name="content"
         placeholder="Take a note..."
-        rows="3"
+        rows={isExpanded ? "3" : "1"}
         onChange={handleChange}
         value={note.content}
+        onClick={expand}
       />
       <button
         onClick={handleClick}

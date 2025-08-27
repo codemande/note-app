@@ -35,12 +35,12 @@ function App() {
       {notes.map((noteItem, index) => {
         return (
           <Note
-          key={index}
-          id={index}
-          title={noteItem.title}
-          content={noteItem.content}
-          onDelete={deleteNote}
-        />
+            key={index}
+            id={index}
+            title={noteItem.title}
+            content={noteItem.content}
+            onDelete={deleteNote}
+          />
         )
       })}
       <Footer/>
@@ -48,4 +48,4 @@ function App() {
   )
 }
 
-export default App
+export default App;
