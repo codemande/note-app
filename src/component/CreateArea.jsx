@@ -1,11 +1,13 @@
 import { useState } from "react";
 
-function CreateArea() {
+function CreateArea(props) {
+  //creating state for input and textArea values
   const [note, setNote] = useState({
     title:'',
     content:''
   })
 
+  //Move the value of input and textArea into state
   function handleChange(event) {
     const {name, value} = event.target;
     setNote(preValue => {
@@ -16,8 +18,14 @@ function CreateArea() {
     })
   }
 
-  function handleClick(){
-    
+  //Button functionality to send values to note
+  function handleClick(event){
+    props.addNote(note);
+    setNote({
+      title:'',
+      content:''
+    });
+    event.preventDefault();
   }
 
   return (
@@ -27,12 +35,14 @@ function CreateArea() {
         placeholder="Title" 
         name="title"
         onChange={handleChange}
+        value={note.title}
       />
       <textarea 
         name="content"
         placeholder="Take a note..."
         rows="3"
         onChange={handleChange}
+        value={note.content}
       />
       <button
         onClick={handleClick}

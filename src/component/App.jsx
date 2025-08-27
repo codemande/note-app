@@ -6,11 +6,22 @@ import Footer from './Footer'
 
 
 function App() {
-  
+  //declare state to save notes 
+  const [notes, setNotes] = useState([]);
+
+  //add note functionality
+  function addNote(newNote) {
+    setNotes(prevNotes => {
+      return [...prevNotes, newNote]
+    })
+  }
+
   return (
     <div>
       <Header/>
-      <CreateArea/>
+      <CreateArea
+        addNote={addNote}
+      />
       <Note/>
       <Footer/>
     </div>
