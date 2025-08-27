@@ -1,3 +1,5 @@
+import DeleteIcon from '@mui/icons-material/Delete';
+
 function Note(props) {
 
   //handle delete button
@@ -11,7 +13,9 @@ function Note(props) {
       <p>{props.content}</p>
       <button
         onClick={handleClick}
-      >Delete</button>
+      >
+        <DeleteIcon/>
+      </button>
     </div>
   )
 }

@@ -1,4 +1,7 @@
 import { useState } from "react";
+import AddIcon from '@mui/icons-material/Add';
+import Fab from '@mui/material/Fab';
+import Zoom from '@mui/material/Zoom';
 
 function CreateArea(props) {
 
@@ -13,17 +16,18 @@ function CreateArea(props) {
 
   //Move the value of input and textArea into state
   function handleChange(event) {
-    const {name, value} = event.target;
+    const { name, value } = event.target;
+
     setNote(preValue => {
       return {
         ...preValue,
         [name] : value
-      }
-    })
+      };
+    });
   }
 
   //Button functionality to send values to note
-  function handleClick(event){
+  function submitNote(event){
     props.addNote(note);
     setNote({
       title:'',
@@ -31,8 +35,9 @@ function CreateArea(props) {
     });
     event.preventDefault();
   }
+
   function expand() {
-    setIsExpanded(true)
+    setIsExpanded(true);
   }
 
   return (
@@ -54,9 +59,13 @@ function CreateArea(props) {
         value={note.content}
         onClick={expand}
       />
-      <button
-        onClick={handleClick}
-      >Add</button>
+      <Zoom in={isExpanded}>
+        <Fab
+          onClick={submitNote}
+        >
+          <AddIcon/>
+        </Fab>
+      </Zoom>
     </form>
   )
 }

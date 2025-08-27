@@ -1,7 +1,11 @@
+import HighlightIcon from '@mui/icons-material/Highlight';
+
 function Header() {
   return (
     <header>
-      <h1>NOTE</h1>
+      <h1>
+        <HighlightIcon/>NOTE
+      </h1>
     </header>
   )
 }
