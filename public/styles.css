@@ -62,3 +62,36 @@ header h1{
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   cursor: pointer;
 }
+
+.note{
+  background: hsla(44, 50%, 65%, 0.867);
+  border-radius: 7px;
+  box-shadow:  0 1px 3px rgba(0, 0, 0, 0.3);
+  padding: 10px;
+  width: 240px;
+  margin: 16px;
+  float: left;
+}
+
+.note h1 {
+  font-size: 1.1em;
+  margin-bottom: 6px;
+}
+.note p {
+  font-size: 1.1em;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.note button {
+  float: right;
+  margin-right: 10px;
+  background: #7B3F00;
+  color: #fff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  outline: none;
+}

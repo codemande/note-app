@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Header from './Header'
 import CreateArea from './CreateArea'
+import Note from './Note'
 
 
 function App() {
@@ -9,6 +10,7 @@ function App() {
     <div>
       <Header/>
       <CreateArea/>
+      <Note/>
     </div>
   )
 }
