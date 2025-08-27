@@ -1,6 +1,9 @@
 import { useState } from "react";
 
 function CreateArea(props) {
+
+  
+
   //creating state for input and textArea values
   const [note, setNote] = useState({
     title:'',
