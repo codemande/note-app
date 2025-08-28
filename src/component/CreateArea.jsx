@@ -2,6 +2,7 @@ import { useState } from "react";
 import AddIcon from '@mui/icons-material/Add';
 import Fab from '@mui/material/Fab';
 import Zoom from '@mui/material/Zoom';
+import "./CreateArea.css"
 
 function CreateArea(props) {
 
@@ -41,32 +42,34 @@ function CreateArea(props) {
   }
 
   return (
-    <form className="create-note">
-      {isExpanded && (
-        <input 
-          type="text"
-          placeholder="Title" 
-          name="title"
+    <div className="create-note-container">
+      <form className="create-note">
+        {isExpanded && (
+          <input 
+            type="text"
+            placeholder="Title" 
+            name="title"
+            onChange={handleChange}
+            value={note.title}
+          />
+        )}
+        <textarea 
+          name="content"
+          placeholder="Take a note..."
+          rows={isExpanded ? "3" : "1"}
           onChange={handleChange}
-          value={note.title}
+          value={note.content}
+          onClick={expand}
         />
-      )}
-      <textarea 
-        name="content"
-        placeholder="Take a note..."
-        rows={isExpanded ? "3" : "1"}
-        onChange={handleChange}
-        value={note.content}
-        onClick={expand}
-      />
-      <Zoom in={isExpanded}>
-        <Fab
-          onClick={submitNote}
-        >
-          <AddIcon/>
-        </Fab>
-      </Zoom>
-    </form>
+        <Zoom in={isExpanded}>
+          <Fab
+            onClick={submitNote}
+          >
+            <AddIcon/>
+          </Fab>
+        </Zoom>
+      </form>
+    </div>
   )
 }
 

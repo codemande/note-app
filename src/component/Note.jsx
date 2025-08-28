@@ -1,4 +1,5 @@
 import DeleteIcon from '@mui/icons-material/Delete';
+import "./Note.css"
 
 function Note(props) {
 

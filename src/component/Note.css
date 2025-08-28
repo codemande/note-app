@@ -1,0 +1,50 @@
+.note {
+  background: #fff;
+  border-radius: 7px;
+  box-shadow: 0 2px 5px #ccc;
+  padding: 10px;
+  width: 250px;
+  margin: 16px;
+  float: left;
+}
+
+.note h2 {
+  font-size: 1.3em;
+  margin-bottom: 6px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.note p {
+  font-size: 1.1em;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.note button {
+  position: relative;
+  float: right;
+  margin-right: 10px;
+  color: #f5ba13;
+  border: none;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+
+  .note{
+    width: 90%;
+    margin: auto 5%;
+    margin-bottom: 40px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .note{
+    width: 40%;
+    margin: auto 5%;
+    margin-bottom: 40px;
+  }
+}
